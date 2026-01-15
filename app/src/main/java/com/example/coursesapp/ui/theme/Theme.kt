@@ -37,7 +37,7 @@ private val LightColorScheme = lightColorScheme(
 fun CoursesAppTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
   // Dynamic color is available on Android 12+
-  dynamicColor: Boolean = true,
+  dynamicColor: Boolean = false,
   content: @Composable () -> Unit
 ) {
   val colorScheme = when {
@@ -46,7 +46,7 @@ fun CoursesAppTheme(
       if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     }
 
-//    darkTheme -> DarkColorScheme
+    darkTheme -> DarkColorScheme
     else -> LightColorScheme
   }
 
